@@ -56,6 +56,12 @@ analysis/      one directory per analysis step, with the result files it produce
   13_reviewer/ post hoc diagnostics of the outlier rule, robust regression
   14_celltype_expression/  cell number versus expression per cell
   15_fraction_sensitivity/  sensitivity analyses of the alveolar-capillary fraction (Supplementary Table S16)
+  16_ajp_reviewer/        emphysema subgroups and form, FVC adjustment, lobe, compositional (CLR/ilr) analysis,
+                           pooled model with HC3 and permutation, partial R² (Supplemental Table S17)
+  17_deconv_robustness/   marker number and gamma, reference-free canonical marker score, marker lists (Table S18)
+  18_included_excluded/   complete-case vs. excluded COPD patients (Table S21)
+  19_multiplicity_figure/ composite plus components under one correction (Table S20) and Figure 5
+  20_control_ild/         the same estimator and model in GSE47460 controls and ILD patients (Table S23)
   genesets/    prespecified MSigDB C8 gene sets (Travaglini et al.)
 figures/       final manuscript figures (vector PDF)
 ```
@@ -65,7 +71,7 @@ figures/       final manuscript figures (vector PDF)
 1. Download GSE47460 (series matrix and, for the quality checks, `GSE47460_RAW.tar`) and GSE136831
    from GEO, and place the normalised expression tables and annotation under a `prepared/` directory.
 2. Install the dependencies:
-   - **R** (≥ 4.3): `limma`, `GSVA`, `sva`, `MASS`, `org.Hs.eg.db`, `GO.db`
+   - **R** 4.3.3: `limma` 3.58.1, `GSVA` 1.50.0, `sva`, `MASS`, `org.Hs.eg.db`, `GO.db`
    - **Python** (≥ 3.10): `numpy`, `pandas`, `scipy`, `matplotlib`, `statsmodels`
 3. Run the steps in order. `code/run_all.sh` runs the main pipeline (cohort table, first-pass gene
    analysis, replication diagnostics, main H1-H5, raw-file QC, Table 1 and the manuscript figures)
@@ -74,7 +80,13 @@ figures/       final manuscript figures (vector PDF)
    first, output directory last. Every script writes its outputs to that directory, which is what
    the `analysis/` subdirectories here contain.
 
-The random seed is `20261020` throughout.
+The random seed is `20261020` for steps 01–15 and `20261220` for the permutation test in step 16.
+Steps 16–20 were added during revision for *AJP-Lung*; steps 17, 18 and 20 read the GEO series matrix files
+(`GSE47460-GPL14550_series_matrix.txt.gz`, `GSE47460-GPL6480_series_matrix.txt.gz`) and the platform tables
+(`GPL14550_table.txt`, `GPL6480_table.txt`, from the GEO platform page in full-table text form) from one folder,
+passed as the first argument.
+
+Software versions are listed in `code/R_packages.txt` and `code/requirements.txt`.
 
 ## Notes
 
@@ -91,8 +103,9 @@ The random seed is `20261020` throughout.
 
 ## Citation
 
-> Choi JS, Kim K. Alveolar-capillary cell composition and diffusing capacity unexplained by airflow
-> limitation and emphysema in COPD lung tissue. Manuscript under review.
+> Choi JS, Cho MH, Kim K. Diffusing capacity unexplained by airflow limitation and emphysema is
+> associated with a lower estimated alveolar-capillary cell fraction in COPD lung tissue.
+> Manuscript in preparation.
 
 ## License
 

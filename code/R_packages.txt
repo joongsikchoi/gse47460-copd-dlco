@@ -1,6 +1,8 @@
-# CRAN
-# (base R stats only)
+# Versions used for all R analyses (Ubuntu 24.04 packages):
+#   R 4.3.3, limma 3.58.1, GSVA 1.50.0 (gsvaParam() interface), MASS 7.3-60.0.1
+# Re-running analysis/04_main with these versions reproduces every output file byte for byte.
 # Bioconductor: BiocManager::install(c("limma", "GSVA", "sva"))
 limma
-GSVA   # gsvaParam() interface, GSVA >= 1.50
+GSVA
 sva
+MASS
