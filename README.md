@@ -62,6 +62,7 @@ analysis/      one directory per analysis step, with the result files it produce
   18_included_excluded/   complete-case vs. excluded COPD patients (Table S21)
   19_multiplicity_figure/ composite plus components under one correction (Table S20) and Figure 5
   20_control_ild/         the same estimator and model in GSE47460 controls and ILD patients (Table S23)
+  21_min_gold_fibrosis/   with/without FEV1 and emphysema (Ryu et al. scale), GOLD 2-4, fibrosis-related adjustment (Table S24)
   genesets/    prespecified MSigDB C8 gene sets (Travaglini et al.)
 figures/       final manuscript figures (vector PDF)
 ```
